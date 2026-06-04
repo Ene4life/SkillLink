@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Customer-Dashboard - SkillLink</title>
+
+  <link rel="sty lesheet" href="style.css">
+
+  <!-- Font Awesome -->
+  <link
+    rel="s
+    
+  ylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    
+    /* DASHBOARD */
+.dashboard {
+  padding: 70px 8%;
+}
+
+.stats {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    flex: 1;
+    min-width: 150px;
+    text-align: center;
+}
+/* DASHBOARD HEADER */
+.dashboard-header {
+  margin-bottom: 40px;
+}
+
+.dashboard-header h2 {
+  font-size: 40px;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.dashboard-header p {
+  color: #64748b;
+  font-size: 18px;
+}
+
+/* DASHBOARD GRID */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 25px;
+  margin-bottom: 50px;
+}
+
+/* DASHBOARD CARD */
+.dashboard-card {
+  background-color: white;
+  padding: 30px 25px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+  transition: 10s;
+}
+
+.dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+.dashboard-card i {
+  font-size: 40px;
+  color: #f97316;
+  margin-bottom: 20px;
+}
+
+.dashboard-card h3 {
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.dashboard-card p {
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.dashboard-card button {
+  background-color: #0f172a;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dashboard-card button:hover {
+  background-color: #1e293b;
+}
+
+/* RECENT SECTION */
+.recent-section {
+  background-color: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.recent-section h3 {
+  margin-bottom: 20px;
+  color: #0f172a;
+}
+
+.recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.recent-item {
+  background-color: #f8fafc;
+  padding: 15px;
+  border-radius: 10px;
+  color: #475569;
+}
+
+.recent-item i {
+  color: #f97316;
+  margin-right: 10px;
+}
+
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+    line-height: 1.3;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  /* HERO BUTTONS */
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+
+  .hero-buttons button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* SERVICES */
+  .services h2,
+  .search-section h2,
+  .dashboard-header h2,
+  .profile-details h2 {
+    font-size: 28px;
+  }
+
+  /* SERVICE GRID */
+  .service-grid,
+  .dashboard-grid,
+  .artisan-results {
+    grid-template-columns: 1fr;
+  }
+
+  /* AUTH CARD */
+  .auth-card {
+    padding: 30px 20px;
+  }
+
+  /* SEARCH BAR */
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar input,
+  .search-bar button {
+    width: 100%;
+  }
+
+  /* PROFILE BUTTONS */
+  .profile-buttons,
+  .extra-buttons,
+  .card-buttons {
+    flex-direction: column;
+  }
+
+  .profile-buttons button,
+  .extra-buttons button,
+  .card-buttons button {
+    width: 100%;
+  }
+
+  /* REPORT ITEMS */
+  .report-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .block-btn {
+    width: 100%;
+  }
+
+}
+
+
+
+
+  </style>
+  
+  
+  
+
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+    <div class="logo-section">
+
+      <img src="myphoto.jpg" class="logo" alt="logo">
+
+      <h1>SkillLink</h1>
+
+    </div>
+
+    <nav>
+
+      <a href="index.html">Home</a>
+      <a href="Searchpage.html">Search</a>
+     <a href="#" onclick="logoutUser()">Logout</a>
+
+    </nav>
+
+  </header>
+
+  <section class="dashboard">
+
+    <!-- WELCOME -->
+    <div class="dashboard-header">
+
+      <h2>
+        Welcome, Enefola 👋
+      </h2>
+
+      <p>
+        Find and connect with trusted artisans near you.
+      </p>
+
+  
+    <!-- QUICK ACTIONS -->
+    <div class="dashboard-grid">
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-magnifying-glass"></i>
+
+        <h3>Find Artisan</h3>
+
+        <p>
+          Search artisans and skilled workers nearby.
+        </p>
+
+        <a href="search.html">
+          <button>
+            Search Now
+          </button>
+        </a>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-bookmark"></i>
+
+        <h3>Saved Artisans</h3>
+
+        <p>
+          View artisans you saved for later.
+        </p>
+
+        <button>
+          View Saved
+        </button>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-calendar-check"></i>
+
+        <h3>Bookings</h3>
+
+        <p>
+          Manage your booking requests.
+        </p>
+
+        <button>
+          View Bookings
+        </button>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-flag"></i>
+
+        <h3>Reports</h3>
+
+        <p>
+          Report fraudulent or abusive artisans.
+        </p>
+
+        <button>
+          Report Now
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- RECENT SEARCHES -->
+    <div class="recent-section">
+
+      <h3>Recent Searches</h3>
+
+      <div class="recent-list">
+
+        <div class="recent-item">
+          <i class="fas fa-clock"></i>
+          Mechanic in Anyigba
+        </div>
+
+        <div class="recent-item">
+          <i class="fas fa-clock"></i>
+          Tailor in Lokoja
+        </div>
+
+        <div class="recent-item">
+          <i class="fas fa-clock"></i>
+          Electrician in Abuja
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+  <script>
+    function logoutUser() {
+      alert("You have being logout.");
+      window.location.href = "login.html";
+    }
+
+  if (!localStorage.getItem("username")) {
+    alert("please login first.");
+    window.location.href = "login.html";
+  }
+  {
+    let user = localStorage.getItem("skilllinkUser");
+
+document.getElementById("welcomeUser").innerText =
+user ? "Welcome, " + user : "Welcome, Guest";
+  }
+  
+</script>
+  
+</body>
+</html>

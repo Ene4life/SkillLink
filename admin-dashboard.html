@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Admin Dashboard - SkillLink</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    /* REPORT SECTION */
+.report-section {
+  margin-top: 50px;
+  background-color: white;
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+.report-section h3 {
+  margin-bottom: 25px;
+  color: #0f172a;
+  font-size: 28px;
+}
+
+/* REPORT TABLE */
+.report-table {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* REPORT ITEM */
+.report-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #f8fafc;
+  padding: 20px;
+  border-radius: 15px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.report-item h4 {
+  color: #0f172a;
+  margin-bottom: 5px;
+}
+
+.report-item p {
+  color: #64748b;
+}
+
+/* BLOCK BUTTON */
+.block-btn {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.block-btn:hover {
+  background-color: #b91c1c;
+}
+
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+    line-height: 1.3;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  /* HERO BUTTONS */
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+
+  .hero-buttons button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* SERVICES */
+  .services h2,
+  .search-section h2,
+  .dashboard-header h2,
+  .profile-details h2 {
+    font-size: 28px;
+  }
+
+  /* SERVICE GRID */
+  .service-grid,
+  .dashboard-grid,
+  .artisan-results {
+    grid-template-columns: 1fr;
+  }
+
+  /* AUTH CARD */
+  .auth-card {
+    padding: 30px 20px;
+  }
+
+  /* SEARCH BAR */
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar input,
+  .search-bar button {
+    width: 100%;
+  }
+
+  /* PROFILE BUTTONS */
+  .profile-buttons,
+  .extra-buttons,
+  .card-buttons {
+    flex-direction: column;
+  }
+
+  .profile-buttons button,
+  .extra-buttons button,
+  .card-buttons button {
+    width: 100%;
+  }
+
+  /* REPORT ITEMS */
+  .report-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .block-btn {
+    width: 100%;
+  }
+
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+    <div class="logo-section">
+
+      <img src="myphoto.jpg" class="logo" alt="logo">
+
+      <h1>SkillLink Admin</h1>
+
+    </div>
+
+    <nav>
+
+      <a href="index.html">Home</a>
+      <a href="login.html">Logout</a>
+
+    </nav>
+
+  </header>
+
+  <!-- ADMIN DASHBOARD -->
+  <section class="dashboard">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+
+      <h2>
+        Admin Dashboard 🛡️
+      </h2>
+
+      <p>
+        Monitor platform activities and manage users.
+      </p>
+
+    </div>
+
+    <!-- STATS -->
+    <div class="dashboard-grid">
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-users"></i>
+
+        <h3>Total Users</h3>
+
+        <p>
+          1,240 Registered Customers
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-user-gear"></i>
+
+        <h3>Total Artisans</h3>
+
+        <p>
+          850 Active Artisans
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-flag"></i>
+
+        <h3>Reports</h3>
+
+        <p>
+          24 Pending Reports
+        </p>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-ban"></i>
+
+        <h3>Blocked Accounts</h3>
+
+        <p>
+          12 Blocked Users
+        </p>
+
+      </div>
+
+    </div>
+
+    <!-- REPORT TABLE -->
+    <div class="report-section">
+
+      <h3>Recent Reports</h3>
+
+      <div class="report-table">
+
+        <!-- REPORT ITEM -->
+        <div class="report-item">
+
+          <div>
+            <h4>Fake Mechanic Profile</h4>
+
+            <p>
+              Reported by Customer - Abuja
+            </p>
+          </div>
+
+          <button class="block-btn">
+            Block User
+          </button>
+
+        </div>
+
+        <!-- REPORT ITEM -->
+        <div class="report-item">
+
+          <div>
+            <h4>Abusive Customer</h4>
+
+            <p>
+              Reported by Artisan - Lokoja
+            </p>
+          </div>
+
+          <button class="block-btn">
+            Block Customer
+          </button>
+
+        </div>
+
+        <!-- REPORT ITEM -->
+        <div class="report-item">
+
+          <div>
+            <h4>Fraudulent Tailor</h4>
+
+            <p>
+              Reported by Customer - Anyigba
+            </p>
+          </div>
+
+          <button class="block-btn">
+            Block Artisan
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</body>
+</html>

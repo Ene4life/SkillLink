@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SkillLink - Search Artisans</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        h2 {
+            color: #003366;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            margin-top: 10px;
+        }
+
+        #resultCount {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #noResults {
+            color: red;
+            margin-top: 10px;
+            display: none;
+        }
+
+      #artisanContainer {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 20px;
+      }
+
+      .artisan-card {
+        background: wheat;
+        padding: 15px;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0 0 0 0.1);
+
+      }
+        .artisan-card:hover {
+            transform: translateY(-5px);
+        }
+        .artisan-card {
+          overflow: hidden;
+        }
+      
+
+        .skill, .location, .rating {
+            margin: 5px 0;
+            color: #555;
+        }
+
+        .contact-btn {
+            margin-top: 10px;
+            padding: 8px 15px;
+            background: orange;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .contact-btn:hover {
+            background: darkorange;
+        }
+        .artisan-card {
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+    text-align: center;
+}
+.artisan-card {
+    width: 100%;
+    max-width: 300px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    margin: auto;
+}
+
+.artisan-card img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <h2>Find Skilled Artisans</h2>
+
+    <!-- SEARCH INPUT -->
+    <input type="text" id="searchInput" placeholder="Search by skill (e.g barber, tailor, mechanic)">
+
+    <!-- RESULT INFO -->
+    <p id="resultCount"></p>
+    <p id="noResults">No artisans found</p>
+
+    <!-- ARTISAN CARDS -->
+    <div id="artisanContainer">
+
+        <div class="artisan-card"
+         onclick="openprofile" data-skill="Electrician">
+            <img src="electrician.jpeg" alt="Electrician">
+            <h3>Philip Electrician</h3>
+            <p class="skill">Skill: Electrician</p>
+            <p class="location">📍 Egume</p>
+            <p class="rating">⭐ 4.7</p>
+            <button class="contact-btn">Contact</button>
+        </div>
+
+        <div class="artisan-card"
+        onclick="openprofile" data-skill="tailor">
+            <img src="tailor.jpeg" alt="Tailor">
+            <h3>Eleojo Tailor</h3>
+            <p class="skill">Skill: Tailor</p>
+            <p class="location">📍 Agbeji, Anyigba</p>
+            <p class="rating">⭐ 4.5</p>
+            <button class="contact-btn">Contact</button>
+        </div>
+
+        <div class="artisan-card"data-skill="mechanic">
+            <img src="mechanic.jpeg" alt="Mechanic">
+            <h3>Enefola Mechanic</h3>
+            <p class="skill">Skill: Mechanic</p>
+            <p class="location">📍 Iyale</p>
+            <p class="rating">⭐ 4.8</p>
+            <button class="contact-btn">Contact</button>
+        </div>
+        <!-- ARTISAN CARDS -->
+    <div id="artisanContainer">
+
+        <div class="artisan-card"
+         onclick="openprofile" data-skill="Barber">
+            <img src="Barber.jpg" alt="Barber">
+            <h3>Agbonika Barber</h3>
+            <p class="skill">Skill: Barber</p>
+            <p class="location">📍 Ochadamu</p>
+            <p class="rating">⭐ 4.7</p>
+            <button class="contact-btn">Contact</button>
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        let searchInput = document.getElementById("searchInput");
+        let artisanCards = document.querySelectorAll(".artisan-card");
+        let resultCount = document.getElementById("resultCount");
+        let noResults = document.getElementById("noResults");
+
+        function filterArtisans() {
+            let value = searchInput.value.toLowerCase();
+            let visibleCount = 0;
+
+            artisanCards.forEach(card => {
+                let skill = card.getAttribute("data-skill").toLowerCase();
+
+                if (skill.includes(value)) {
+                    card.style.display = "block";
+                    visibleCount++;
+                } else {
+                    card.style.display = "none";
+                }
+            });
+
+            resultCount.innerText = visibleCount + " artisan(s) found";
+
+            if (visibleCount === 0) {
+                noResults.style.display = "block";
+            } else {
+                noResults.style.display = "none";
+            }
+        }
+
+        searchInput.addEventListener("keyup", filterArtisans);
+
+        // initial load count
+        filterArtisans();
+    </script>
+
+</body>
+
+</html>

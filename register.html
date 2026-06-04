@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>SkillLink Register</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+
+    /* SELECT INPUT */
+.input-group select {
+  width: 100%;
+  padding: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  background-color: white;
+}
+
+.input-group select:focus {
+  border-color: #f97316;
+}
+
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+    line-height: 1.3;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  /* HERO BUTTONS */
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+
+  .hero-buttons button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* SERVICES */
+  .services h2,
+  .search-section h2,
+  .dashboard-header h2,
+  .profile-details h2 {
+    font-size: 28px;
+  }
+
+  /* SERVICE GRID */
+  .service-grid,
+  .dashboard-grid,
+  .artisan-results {
+    grid-template-columns: 1fr;
+  }
+
+  /* AUTH CARD */
+  .auth-card {
+    padding: 30px 20px;
+
+  }
+
+  /* SEARCH BAR */
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar input,
+  .search-bar button {
+    width: 100%;
+  }
+
+  /* PROFILE BUTTONS */
+  .profile-buttons,
+  .extra-buttons,
+  .card-buttons {
+    flex-direction: column;
+  }
+
+  .profile-buttons button,
+  .extra-buttons button,
+  .card-buttons button {
+    width: 100%;
+  }
+
+  /* REPORT ITEMS */
+  .report-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .block-btn {
+    width: 100%;
+  }
+
+}
+  </style>
+</head>
+
+<body>
+
+  <section class="auth-container">
+
+    <div class="auth-card">
+
+      <div class="auth-logo">
+
+        <img src="myphoto.jpg" alt="SkillLink Logo">
+
+        <h1>SkillLink</h1>
+
+        <p>Connecting Skilled Artisans with Customers</p>
+
+      </div>
+
+      <div class="auth-header">
+
+        <h2>Create Account</h2>
+
+        <p>Join SkillLink today</p>
+
+      </div>
+
+      <form id="registerForm">
+
+
+        <!-- Full Name -->
+        <div class="input-group">
+          <label>Full Name</label>
+
+          <input
+            type="text" id="fullname"
+            placeholder="Enter your full name"
+            required
+          />
+        </div>
+
+        <!-- Email -->
+        <div class="input-group">
+          <label>Email Address</label>
+
+          <input
+            type="email" id="email"
+            placeholder="Enter your email"
+            required
+          />
+        </div>
+
+        <!-- Phone -->
+        <div class="input-group">
+          <label>Phone Number</label>
+
+          <input
+            type="tel" id="phone"
+            placeholder="Enter password"
+            required
+          />
+        </div>
+
+        <!-- Password -->
+        <div class="input-group">
+          <label>Password</label>
+
+          <input
+            type="password" id="password"
+            placeholder="Create password"
+            required
+          />
+        </div>
+
+        <!-- Role -->
+        <div class="input-group">
+          <label>Select Role</label>
+
+          <select id="role" required>
+            <option value="">
+              Choose Role
+            </option>
+              <option>Customer</option>
+              <option>Artisan</option>
+          </select>
+        </div>
+
+        <!-- Service -->
+        <div class="input-group">
+          <label>Service Category</label>
+
+          <select>
+
+            <option value="">
+              Select Services
+            </option>
+
+            <option>Mechanic</option>
+            <option>Electrician</option>
+            <option>Plumber</option>
+            <option>Tailor</option>
+            <option>Barber</option>
+            <option>Cleaner</option>
+            <option>Chef</option>
+            <option>Painter</option>
+            <option>Carpenter</option>
+
+          </select>
+        </div>
+
+        <!-- Location -->
+        <div class="input-group">
+          <label>Location</label>
+
+          <input
+            type="text"
+            placeholder="Enter your location"
+          />
+        </div>
+
+            <button type="button"
+            onclick="validateRegister()">
+          Create Account
+        </button>
+
+      </form>
+
+      <!-- Login Link -->
+      <div class="auth-footer">
+
+        <p>
+          Already have an account?
+          <a href="login.html">
+            Login
+          </a>
+        </p>
+
+      </div>
+
+    </div>
+
+  </section>
+<script>
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let user = {
+        fullName: document.getElementById("fullName").value,
+        email: document.getElementById("email").value,
+        phone: document.getElementById("phone").value,
+        password: document.getElementById("password").value,
+        role: document.getElementById("role").value
+    };
+
+    localStorage.setItem("skilllinkUser", JSON.stringify(user));
+
+    alert("Registration successful!");
+
+    window.location.href = "login.html";
+});
+</script>
+</body>
+</html>

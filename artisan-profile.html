@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <title>Artisan Dashboard - SkillLink</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    /* ARTISAN SUMMARY */
+.artisan-summary {
+  background-color: white;
+  padding: 30px;
+  border-radius: 20px;
+  display: grid;
+  grid-template-columns: 250px 1fr;
+  gap: 30px;
+  align-items: center;
+  margin-bottom: 50px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* SUMMARY IMAGE */
+.summary-image img {
+  width: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+}
+
+/* SUMMARY DETAILS */
+.summary-details h3 {
+  font-size: 30px;
+  color: #0f172a;
+  margin-bottom: 15px;
+}
+
+.summary-details p {
+  color: #475569;
+  margin-bottom: 15px;
+  font-size: 17px;
+}
+
+.summary-details i {
+  color: #f97316;
+  margin-right: 10px;
+}
+
+/* EDIT BUTTON */
+.edit-btn {
+  background-color: #f97316;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+.edit-btn:hover {
+  background-color: #ea580c;
+}
+
+/* RESPONSIVE */
+@media (max-width: 800px) {
+
+  .artisan-summary {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+    line-height: 1.3;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  /* HERO BUTTONS */
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+
+  .hero-buttons button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* SERVICES */
+  .services h2,
+  .search-section h2,
+  .dashboard-header h2,
+  .profile-details h2 {
+    font-size: 28px;
+  }
+
+  /* SERVICE GRID */
+  .service-grid,
+  .dashboard-grid,
+  .artisan-results {
+    grid-template-columns: 1fr;
+  }
+
+  /* AUTH CARD */
+  .auth-card {
+    padding: 30px 20px;
+  }
+
+  /* SEARCH BAR */
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar input,
+  .search-bar button {
+    width: 100%;
+  }
+
+  /* PROFILE BUTTONS */
+  .profile-buttons,
+  .extra-buttons,
+  .card-buttons {
+    flex-direction: column;
+  }
+
+  .profile-buttons button,
+  .extra-buttons button,
+  .card-buttons button {
+    width: 100%;
+  }
+
+  /* REPORT ITEMS */
+  .report-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .block-btn {
+    width: 100%;
+  }
+
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+    <div class="logo-section">
+
+      <img src="myphoto.jpg" class="logo" alt="logo">
+
+      <h1>SkillLink</h1>
+
+    </div>
+
+    <nav>
+
+      <a href="index.html">Home</a>
+      <a href="Searchpage.html">Search</a>
+      <a href="login.html">Logout</a>
+
+    </nav>
+
+  </header>
+
+  <!-- DASHBOARD -->
+  <section class="dashboard">
+
+    <!-- HEADER -->
+    <div class="dashboard-header">
+
+      <h2>
+        Welcome, John Mechanic 🔧
+      </h2>
+
+      <p>
+        Manage your artisan profile and customer requests.
+      </p>
+
+    </div>
+
+    <!-- PROFILE SUMMARY -->
+    <div class="artisan-summary">
+
+      <div class="summary-image">
+
+        <img
+          src="mechanic.jpeg"
+          alt="artisan"
+        />
+
+      </div>
+
+      <div class="summary-details">
+
+        <h3>Professional Mechanic</h3>
+
+        <p>
+          <i class="fas fa-location-dot"></i>
+          Anyigba, Kogi State
+        </p>
+
+        <p>
+          <i class="fas fa-phone"></i>
+          +234 801 234 5678
+        </p>
+
+        <p>
+          <i class="fas fa-briefcase"></i>
+          6 Years Experience
+        </p>
+
+        <button class="edit-btn">
+          Edit Profile
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- DASHBOARD CARDS -->
+    <div class="dashboard-grid">
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-envelope"></i>
+
+        <h3>Customer Requests</h3>
+
+        <p>
+          View incoming booking and service requests.
+        </p>
+
+        <button>
+          View Requests
+        </button>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-user-check"></i>
+
+        <h3>Availability</h3>
+
+        <p>
+          Update your availability status for customers.
+        </p>
+
+        <button>
+          Set Availability
+        </button>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-flag"></i>
+
+        <h3>Report Customer</h3>
+
+        <p>
+          Report abusive or fraudulent customers.
+        </p>
+
+        <button>
+          Report Now
+        </button>
+
+      </div>
+
+      <!-- CARD -->
+      <div class="dashboard-card">
+
+        <i class="fas fa-gear"></i>
+
+        <h3>Manage Services</h3>
+
+        <p>
+          Update your service category and profile details.
+        </p>
+
+        <button>
+          Manage
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+  <script>
+  if (!localStorage.getItem("username")) {
+    alert("please login first.");
+    window.location.href = "login.html";
+  }
+</script>
+
+</body>
+</html>

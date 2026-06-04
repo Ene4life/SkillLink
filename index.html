@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>SkillLink</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Font Awesome -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    *{
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f8fafc;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+
+/* NAVBAR */
+.navbar {
+  background-color: #0f172a;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 8%;
+  flex-wrap: wrap;  
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  object-fit: contain;
+}
+
+.logo-section h1 {
+  font-size: 28px;
+  color: #f97316;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #f97316;
+}
+
+/* HERO SECTION */
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 70px 8%;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h2 {
+  font-size: 50px;
+  color: #0f172a;
+  margin-bottom: 20px;
+}
+
+.hero-text p {
+  font-size: 20px;
+  margin-bottom: 30px;
+  color: #475569;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  margin: 0;
+  transition: 0.3s;
+}
+
+.primary-btn {
+  background-color: #f97316;
+  color: white;
+}
+
+.primary-btn:hover {
+  background-color: #ea580c;
+}
+
+.secondary-btn {
+  background-color: #0f172a;
+  color: white;
+}
+
+.secondary-btn:hover {
+  background-color: #1e293b;
+}
+
+/* HERO IMAGE GRID */
+.hero-image-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.hero-image-grid img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 15px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* SERVICES SECTION */
+.services {
+  padding: 70px 8%;
+  text-align: center;
+}
+
+.services h2 {
+  font-size: 38px;
+  margin-bottom: 40px;
+  color: #0f172a;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 25px;
+}
+
+.service-card {
+  background-color: white;
+  padding: 35px 20px;
+  border-radius: 15px;
+  box-shadow: 0 5px 12px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.service-card:hover {
+  transform: translateY(-5px);
+}
+
+.service-card i {
+  font-size: 40px;
+  color: #f97316;
+  margin-bottom: 15px;
+}
+
+.service-card h3 {
+  font-size: 22px;
+}
+
+
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+
+  .hero {
+    flex-direction: column;
+  }
+
+  .hero-text h2 {
+    font-size: 38px;
+  }
+
+  nav {
+    margin-top: 15px;
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .navbar {
+    padding: 20px;
+  }
+
+  .hero {
+    padding: 50px 20px;
+  }
+
+  .services {
+    padding: 50px 20px;
+  }
+
+  .hero-text h2 {
+    font-size: 32px;
+  }
+
+  .hero-text p {
+    font-size: 18px;
+  }
+
+  .hero-image-grid {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+@media (max-width: 768px) {
+
+  /* NAVBAR */
+  .navbar {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+    position: fixed;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    position: fixed;
+  }
+
+  /* HERO SECTION */
+  .hero {
+    padding: 60px 20px;
+    text-align: center;
+  }
+
+  .hero h2 {
+    font-size: 34px;
+    line-height: 1.3;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  /* HERO BUTTONS */
+  .hero-buttons {
+    flex-direction: column;
+    width: 100%;
+    align-items: center;
+  }
+
+  .hero-buttons button {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* SERVICES */
+  .services h2,
+  .search-section h2,
+  .dashboard-header h2,
+  .profile-details h2 {
+    font-size: 28px;
+  }
+
+  /* SERVICE GRID */
+  .service-grid,
+  .dashboard-grid,
+  .artisan-results {
+    grid-template-columns: 1fr;
+  }
+
+  /* AUTH CARD */
+  .auth-card {
+    padding: 30px 20px;
+  }
+
+  /* SEARCH BAR */
+  .search-bar {
+    flex-direction: column;
+  }
+
+  .search-bar input,
+  .search-bar button {
+    width: 100%;
+  }
+
+  /* PROFILE BUTTONS */
+  .profile-buttons,
+  .extra-buttons,
+  .card-buttons {
+    flex-direction: column;
+  }
+
+  .profile-buttons button,
+  .extra-buttons button,
+  .card-buttons button {
+    width: 100%;
+  }
+
+  /* REPORT ITEMS */
+  .report-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .block-btn {
+    width: 100%;
+  }
+
+}
+/* TESTIMONIAL SECTION */
+.testimonial-section{
+  padding:80px 8%;
+  background:white;
+  text-align:center;
+}
+
+.testimonial-section h2{
+  font-size:40px;
+  color:#0f172a;
+  margin-bottom:15px;
+}
+
+.testimonial-section p{
+  color:#64748b;
+}
+
+/* GRID */
+.testimonial-grid{
+  margin-top:50px;
+
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(250px,1fr));
+
+  gap:25px;
+}
+
+/* CARD */
+.testimonial-card{
+  background:#f8fafc;
+
+  padding:30px;
+
+  border-radius:20px;
+
+  box-shadow:
+  0 5px 15px rgba(0,0,0,0.08);
+
+  transition:0.3s;
+}
+
+.testimonial-card:hover{
+  transform:translateY(-5px);
+}
+
+.testimonial-card h4{
+  margin-top:20px;
+  color:#f97316;
+}
+
+/* FOOTER */
+.footer{
+  background:#0f172a;
+  color:white;
+  padding:70px 8% 20px;
+}
+
+/* FOOTER GRID */
+.footer-grid{
+  display:grid;
+
+  grid-template-columns:
+  repeat(auto-fit,minmax(220px,1fr));
+
+  gap:30px;
+
+  margin-bottom:40px;
+}
+
+.footer-box h3{
+  margin-bottom:20px;
+  color:#f97316;
+}
+
+.footer-box p{
+  color:#cbd5e1;
+  margin-bottom:10px;
+}
+
+.footer-box a{
+  display:block;
+
+  color:#cbd5e1;
+
+  text-decoration:none;
+
+  margin-bottom:10px;
+
+  transition:0.3s;
+}
+
+.footer-box a:hover{
+  color:#f97316;
+}
+
+/* FOOTER BOTTOM */
+.footer-bottom{
+  border-top:1px solid #334155;
+  padding-top:20px;
+  text-align:center;
+  color:#94a3b8;
+}
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+
+    <div class="logo-section">
+      <img src="myphoto.jpg" alt="SkillLink Logo" class="logo" />
+
+      <h1>SkillLink</h1>
+    </div>
+    
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+      <a href="Searchpage.html">Search Page</a>
+      <a href="login.html">Artisan Profile</a>
+      <a href="login.html">Customer-Dashboard</a>
+    </nav>
+
+  </header>
+
+  <section class="hero">
+
+    <div class="hero-text">
+
+      <h2>
+        Connecting Skilled Artisans with Customers
+      </h2>
+
+      <p>
+        Find trusted artisans near you quickly and easily.
+      </p>
+
+      <a href="login.html">
+        <button class="primary-btn">
+          Find an Artisan
+        </button>
+      </a>
+      <a href="register.html">
+        <button class="secondary-btn">
+          Become An Artisan
+        </button>
+      </a>
+     </div>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="myimage.png"
+        alt="Artisan"
+      />
+    </div>
+
+  </section>
+
+  <section class="service" id="services">
+
+    <h2>Popular Services</h2>
+
+    <div class="service-grid">
+
+      <div class="service-card">
+        <i class="fas fa-wrench"></i>
+        <h3>Mechanic</h3>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-bolt"></i>
+        <h3>Electrician</h3>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-faucet"></i>
+        <h3>Plumber</h3>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-scissors"></i>
+        <h3>Barber</h3>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-shirt"></i>
+        <h3>Tailor</h3>
+      </div>
+
+      <div class="service-card">
+        <i class="fas fa-broom"></i>
+        <h3>Cleaner</h3>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- STATISTICS SECTION -->
+<section class="stats-section">
+
+  <div class="stat-box">
+
+    <h2>500+</h2>
+
+    <p>Verified Artisans</p>
+
+  </div>
+
+  <div class="stat-box">
+
+    <h2>1000+</h2>
+
+    <p>Happy Customers</p>
+
+  </div>
+
+  <div class="stat-box">
+
+    <h2>20+</h2>
+
+    <p>Locations Covered</p>
+
+  </div>
+
+  <div class="stat-box">
+
+    <h2>1500+</h2>
+
+    <p>Completed Jobs</p>
+
+  </div>
+
+</section>
+
+<!-- TESTIMONIAL SECTION -->
+<section class="testimonial-section">
+
+  <h2>
+    What People Are Saying
+  </h2>
+
+  <p>
+    Trusted by customers and artisans across Nigeria.
+  </p>
+
+  <div class="testimonial-grid">
+
+    <!-- TESTIMONIAL -->
+    <div class="testimonial-card">
+
+      <p>
+        “SkillLink helped me find a mechanic quickly during an emergency.”
+      </p>
+
+      <h4>
+        — Ojochide Akwu
+      </h4>
+
+    </div>
+
+    <!-- TESTIMONIAL -->
+    <div class="testimonial-card">
+
+      <p>
+        “As a tailor, I now get more customers through SkillLink.”
+      </p>
+
+      <h4>
+        — Eleojo Samuel
+      </h4>
+
+    </div>
+
+    <!-- TESTIMONIAL -->
+    <div class="testimonial-card">
+
+      <p>
+        “The platform is simple and easy to use even on my phone.”
+      </p>
+
+      <h4>
+        — Obaje Edogbanya
+      </h4>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+  <div class="footer-grid">
+
+    <!-- ABOUT -->
+    <div class="footer-box">
+
+      <h3>SkillLink</h3>
+
+      <p>
+        Connecting skilled artisans with customers across Nigeria.
+      </p>
+
+    </div>
+
+    <!-- QUICK LINKS -->
+    <div class="footer-box">
+
+      <h3>Quick Links</h3>
+
+      <a href="index.html">Home</a>
+      <a href="artisan-profile.html">Artisan Profile</a>
+      <a href="login.html">Login</a>
+      <a href="register.html">Register</a>
+
+    </div>
+
+    <!-- CONTACT -->
+    <div class="footer-box">
+
+      <h3>Contact</h3>
+
+      <p>Email: ajatekgroup1project@gmail.com</p>
+
+      <p>Phone: +234 800 000 0000</p>
+
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+
+    <p>
+      © 2026 SkillLink. All Rights Reserved.
+    </p>
+
+  </div>
+
+</footer>
+
+</body>
+</html>
